@@ -102,9 +102,9 @@ fun ScanScreen(repo: QrRepository) {
                     color = androidx.compose.ui.graphics.Color.Transparent
                 ) {
                     Column {
-                        Text("Scan (စကန်)", style = MaterialTheme.typography.titleMedium)
+                        Text("Scan", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Align QR inside the frame.\n(QR ကို box ထဲမှာထား)",
+                            "Align QR inside the frame.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -130,11 +130,9 @@ private fun PermissionScreen(onRequest: () -> Unit) {
         verticalArrangement = Arrangement.Center
     ) {
         Text("Camera permission needed", style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(8.dp))
-        Text("QR စကန်ဖို့ Camera ခွင့်ပြုချက်လိုပါတယ်။")
         Spacer(Modifier.height(16.dp))
         Button(onClick = onRequest, modifier = Modifier.fillMaxWidth()) {
-            Text("Allow Camera (ခွင့်ပြု)")
+            Text("Allow Camera")
         }
     }
 }

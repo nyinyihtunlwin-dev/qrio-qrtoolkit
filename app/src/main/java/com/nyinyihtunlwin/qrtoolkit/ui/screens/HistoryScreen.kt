@@ -56,7 +56,7 @@ fun HistoryScreen(repo: QrRepository) {
             Modifier.fillMaxWidth().glassCard().padding(14.dp),
             color = androidx.compose.ui.graphics.Color.Transparent
         ) {
-            Text("History (မှတ်တမ်း)", style = MaterialTheme.typography.titleMedium)
+            Text("History", style = MaterialTheme.typography.titleMedium)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -67,7 +67,7 @@ fun HistoryScreen(repo: QrRepository) {
         }
 
         if (list.isEmpty()) {
-            Text("No items yet.\n(မရှိသေးပါ)", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("No items yet.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             return
         }
 
@@ -86,7 +86,7 @@ fun HistoryScreen(repo: QrRepository) {
                     state = dismissState,
                     backgroundContent = {
                         Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = androidx.compose.ui.Alignment.CenterEnd) {
-                            Text("Delete (ဖျက်)", color = MaterialTheme.colorScheme.error)
+                            Text("", color = MaterialTheme.colorScheme.error)
                         }
                     }
                 ) {
@@ -115,7 +115,7 @@ private fun HistoryCard(
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    if (item.type == QrType.SCANNED) "Scanned (စကန်)" else "Generated (လုပ်)",
+                    if (item.type == QrType.SCANNED) "Scanned" else "Generated",
                     style = MaterialTheme.typography.labelLarge
                 )
                 TextButton(onClick = onToggleFav) { Text(if (item.isFavorite) "★" else "☆") }

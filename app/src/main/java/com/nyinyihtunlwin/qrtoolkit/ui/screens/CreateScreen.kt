@@ -32,20 +32,20 @@ fun CreateScreen(repo: QrRepository) {
             Modifier.fillMaxWidth().glassCard().padding(14.dp),
             color = androidx.compose.ui.graphics.Color.Transparent
         ) {
-            Text("Create QR (QR လုပ်)", style = MaterialTheme.typography.titleMedium)
+            Text("Create QR", style = MaterialTheme.typography.titleMedium)
         }
 
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Text / URL (စာသား/လင့်)") },
+            label = { Text("Text / URL") },
             minLines = 2
         )
 
         if (bitmap == null) {
             Text(
-                "Enter text to preview QR.\n(စာရိုက်ရင် QR preview ထွက်မယ်)",
+                "Enter text to preview QR.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             return
@@ -82,12 +82,12 @@ fun CreateScreen(repo: QrRepository) {
                     Button(
                         modifier = Modifier.weight(1f),
                         onClick = { shareBitmap(context, bitmap) }
-                    ) { Text("Share Image (ပုံမျှဝေ)") }
+                    ) { Text("Share Image") }
 
                     OutlinedButton(
                         modifier = Modifier.weight(1f),
                         onClick = { shareText(context, trimmed) }
-                    ) { Text("Share Text (စာမျှဝေ)") }
+                    ) { Text("Share Text") }
                 }
             }
         }
